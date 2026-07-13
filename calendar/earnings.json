@@ -1,0 +1,6 @@
+{
+  "_note": "Operator-maintained catalyst dates (earnings, etc.) per ticker, ISO date (ET). v1 is manual — no scraper. MU launch was timed to an earnings event, so keep MU current. TODO: verify/refresh dates from official IR sources before relying on catalystExitHours.",
+  "MU": [],
+  "SPCX": [],
+  "SNDK": []
+}

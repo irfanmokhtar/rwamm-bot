@@ -1,0 +1,87 @@
+{
+  "ticker": "MU",
+  "executionMode": "OBSERVE",
+
+  "rpc": {
+    "url": "https://api.mainnet-beta.solana.com",
+    "commitment": "confirmed"
+  },
+
+  "wallet": {},
+
+  "mint": {
+    "address": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+    "tokenProgram": "token-2022",
+    "decimals": 6,
+    "pinnedExtensions": [
+      "ConfidentialTransferMint",
+      "DefaultAccountState",
+      "MetadataPointer",
+      "PausableConfig",
+      "PermanentDelegate",
+      "ScaledUiAmountConfig",
+      "TokenMetadata",
+      "TransferHook"
+    ]
+  },
+
+  "pool": {
+    "address": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+    "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "quoteDecimals": 6
+  },
+
+  "oracle": {
+    "pyth": {
+      "hermesUrl": "https://hermes.pyth.network",
+      "feedId": "152244dc24665ca7dd3f257b8f442dc449b6346f48235b7b229268cb770dda2d",
+      "maxConfidenceBps": 50
+    },
+    "backpack": {
+      "restUrl": "https://api.backpack.exchange",
+      "wsUrl": "wss://ws.backpack.exchange",
+      "symbol": "MU.US_USDC",
+      "useWebsocket": false
+    },
+    "maxReferenceStalenessSec": 30,
+    "maxOffHoursStalenessSec": 14400,
+    "staleTicksToExit": 15
+  },
+
+  "engine": {
+    "tickIntervalSec": 20,
+    "rangeHalfWidthBins": 20,
+    "recenterThresholdFrac": 0.6,
+    "rebalanceCooldownSec": 900,
+    "offHoursPolicy": "reduce",
+    "offHoursSizeFraction": 0.25,
+    "offHoursRangeMultiplier": 2,
+    "catalystExitHours": 24
+  },
+
+  "risk": {
+    "depegExitBps": 150,
+    "depegConfirmTicks": 3,
+    "maxVenueDivergenceBps": 100,
+    "venueDivergenceConfirmTicks": 5,
+    "maxRebalancesPerDay": 6,
+    "maxPositionNotionalUsdc": 5000,
+    "maxSlippageBps": 30,
+    "dailyLossLimitUsdc": 250
+  },
+
+  "paper": {
+    "slippageBps": 10,
+    "initialUsdc": 10000
+  },
+
+  "alerts": {
+    "telegramEnabled": false,
+    "minLevel": "warn"
+  },
+
+  "logging": {
+    "level": "info",
+    "redactAddresses": true
+  }
+}

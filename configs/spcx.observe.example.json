@@ -1,0 +1,77 @@
+{
+  "ticker": "SPCX",
+  "executionMode": "OBSERVE",
+
+  "rpc": {
+    "url": "https://api.mainnet-beta.solana.com",
+    "commitment": "confirmed"
+  },
+
+  "wallet": {},
+
+  "mint": {
+    "address": "REPLACE_WITH_VERIFIED_SPCX_TOKEN2022_MINT_M1",
+    "tokenProgram": "token-2022",
+    "decimals": 8,
+    "pinnedExtensions": []
+  },
+
+  "pool": {
+    "address": "REPLACE_WITH_METEORA_SPCX_USDC_DLMM_POOL_M1",
+    "quoteMint": "REPLACE_WITH_CANONICAL_USDC_MINT_M1",
+    "quoteDecimals": 6
+  },
+
+  "oracle": {
+    "pyth": {
+      "hermesUrl": "https://hermes.pyth.network",
+      "feedId": "REPLACE_WITH_VERIFIED_PYTH_EQUITY_US_SPCX_USD_FEED_ID_M1",
+      "maxConfidenceBps": 50
+    },
+    "backpack": {
+      "restUrl": "https://api.backpack.exchange",
+      "wsUrl": "wss://ws.backpack.exchange",
+      "symbol": "REPLACE_WITH_BACKPACK_TOKENIZED_SPCX_SYMBOL_M1",
+      "useWebsocket": false
+    },
+    "maxReferenceStalenessSec": 30,
+    "staleTicksToExit": 15
+  },
+
+  "engine": {
+    "tickIntervalSec": 20,
+    "rangeHalfWidthBins": 20,
+    "recenterThresholdFrac": 0.6,
+    "rebalanceCooldownSec": 900,
+    "offHoursPolicy": "reduce",
+    "offHoursSizeFraction": 0.25,
+    "offHoursRangeMultiplier": 2,
+    "catalystExitHours": 24
+  },
+
+  "risk": {
+    "depegExitBps": 150,
+    "depegConfirmTicks": 3,
+    "maxVenueDivergenceBps": 100,
+    "venueDivergenceConfirmTicks": 5,
+    "maxRebalancesPerDay": 6,
+    "maxPositionNotionalUsdc": 5000,
+    "maxSlippageBps": 30,
+    "dailyLossLimitUsdc": 250
+  },
+
+  "paper": {
+    "slippageBps": 10,
+    "initialUsdc": 10000
+  },
+
+  "alerts": {
+    "telegramEnabled": false,
+    "minLevel": "warn"
+  },
+
+  "logging": {
+    "level": "info",
+    "redactAddresses": true
+  }
+}
