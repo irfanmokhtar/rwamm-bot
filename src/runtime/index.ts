@@ -93,6 +93,11 @@ export async function buildContext(
       config.oracle.backpack.restUrl,
       config.oracle.backpack.symbol,
       config.rpc.requestTimeoutMs,
+      {
+        maxSpreadBps: config.oracle.backpack.maxSpreadBps,
+        minDepthUsdc: config.oracle.backpack.minDepthUsdc,
+        depthBandBps: config.oracle.backpack.depthBandBps,
+      },
     ),
     {
       maxStalenessSec: config.oracle.maxReferenceStalenessSec,

@@ -51,6 +51,13 @@ export const BackpackSchema = z
     wsUrl: z.string().url().default("wss://ws.backpack.exchange"),
     symbol: z.string().min(1), // tokenized-MU spot symbol, verified in M1
     useWebsocket: z.boolean().default(false),
+    // Structural guards on the live orderbook mid (the CEX trade tape is near-dead; the mid is the
+    // only 24/7 signal, and a thin book is cheap to skew). Defaults sit ~7-10x off healthy
+    // (measured: 21-30bps spread, ~$40-50k/side depth), so normal thin-book widening never
+    // false-rejects but a gutted or dust-only book is rejected.
+    maxSpreadBps: z.number().positive().default(200),
+    minDepthUsdc: z.number().positive().default(5_000),
+    depthBandBps: z.number().positive().default(500),
   })
   .strict();
 
