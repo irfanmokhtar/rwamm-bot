@@ -48,10 +48,20 @@ export class CompositeReferencePrice {
   async getReference(marketOpen: boolean): Promise<CompositeResult> {
     const [pyth, backpack] = await Promise.all([this.safe(this.pyth), this.safe(this.backpack)]);
 
+    // Only measure divergence when BOTH venues are usable (fresh + confident). Off-hours the Pyth
+    // equity feed is frozen at the last session close, so a raw pyth-vs-backpack diff would report a
+    // large phantom divergence against a dead feed and trip EMERGENCY_EXIT. Gating on usablePyth
+    // (intraday staleness) makes the stale off-hours Pyth ineligible, so divergence stays undefined
+    // and the risk confirm counter resets.
     let venueDivergenceBps: number | undefined;
-    if (pyth && backpack && pyth.value > 0 && backpack.value > 0) {
-      const mid = (pyth.value + backpack.value) / 2;
-      venueDivergenceBps = (Math.abs(pyth.value - backpack.value) / mid) * 10_000;
+    if (
+      this.usablePyth(pyth) &&
+      this.usableBackpack(backpack, marketOpen) &&
+      pyth!.value > 0 &&
+      backpack!.value > 0
+    ) {
+      const mid = (pyth!.value + backpack!.value) / 2;
+      venueDivergenceBps = (Math.abs(pyth!.value - backpack!.value) / mid) * 10_000;
     }
 
     // Choose primary by market state; fall back to the other venue when the primary is unusable.
