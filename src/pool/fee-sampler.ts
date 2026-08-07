@@ -91,13 +91,17 @@ interface RawPositionData {
 }
 
 /**
- * Read every position in `poolAddress`, valuing deployed liquidity and accrued fees in quote units at
- * `referencePrice`. Accounts the SDK cannot decode as positions (bin arrays, etc.) are skipped.
+ * Read every position in `poolAddress`, valuing deployed liquidity and accrued fees in quote units.
+ * Accounts the SDK cannot decode as positions (bin arrays, etc.) are skipped.
+ *
+ * `referencePrice` values the base side; omit it to use the pool's active-bin price. Omitting is the
+ * cheaper path — loading a DLMM instance costs several RPC calls, so a caller that only wants a price
+ * to pass back in here should let this derive it rather than build a second instance.
  */
 export async function sampleReferencePositions(
   connection: Connection,
   poolAddress: string,
-  referencePrice: number,
+  referencePrice: number | undefined,
   baseDecimals: number,
   quoteDecimals: number,
 ): Promise<FeeSample> {
@@ -107,11 +111,13 @@ export async function sampleReferencePositions(
       p: PublicKey,
     ): Promise<{
       lbPair: { activeId: number };
+      getActiveBin(): Promise<{ pricePerToken: string }>;
       getPosition(k: PublicKey): Promise<unknown>;
     }>;
   };
   const dlmm = await DLMM.create(connection, new PublicKey(poolAddress));
   const activeId = dlmm.lbPair.activeId;
+  const price = referencePrice ?? Number((await dlmm.getActiveBin()).pricePerToken);
 
   // Position accounts carry their lbPair immediately after the 8-byte anchor discriminator.
   const accounts = await connection.getProgramAccounts(new PublicKey(DLMM_PROGRAM), {
@@ -137,8 +143,8 @@ export async function sampleReferencePositions(
     const feeQuote = Number(d.feeY.toString()) / quoteDiv;
     positions.push({
       key: acc.pubkey.toBase58(),
-      capitalUsdc: base * referencePrice + quote,
-      feesUsdc: feeBase * referencePrice + feeQuote,
+      capitalUsdc: base * price + quote,
+      feesUsdc: feeBase * price + feeQuote,
       inRange: activeId >= d.lowerBinId && activeId <= d.upperBinId,
     });
   }

@@ -21,21 +21,13 @@ async function main(): Promise<void> {
   const conn = new Connection(secrets.rpcUrl ?? config.rpc.url, config.rpc.commitment);
   const calData = loadCalendarData(new URL("../calendar/", import.meta.url).pathname, config.ticker);
 
-  // The reference price only values base-side liquidity and fees; the active-bin price is close
-  // enough for that and avoids a second oracle dependency in a standalone script.
-  const priceOf = async (): Promise<number> => {
-    const { loadDlmm } = await import("../src/pool/sdk.js");
-    const { PublicKey } = await import("@solana/web3.js");
-    const DLMM = loadDlmm();
-    const d = await DLMM.create(conn, new PublicKey(config.pool.address));
-    return Number((await d.getActiveBin()).pricePerToken);
-  };
-
+  // Let the sampler derive the base-side price from the pool it already loads: building a second DLMM
+  // instance here just to read the active bin would double the RPC cost of every sample.
   const take = async (): Promise<FeeSample> =>
     sampleReferencePositions(
       conn,
       config.pool.address,
-      await priceOf(),
+      undefined,
       config.mint.decimals,
       config.pool.quoteDecimals,
     );
